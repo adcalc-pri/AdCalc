@@ -6,6 +6,8 @@
      visitor explicitly opts in (consent.js injects it on accept). Nothing is
      sent to Google before consent, not even cookieless pings. EEA-safe. -->
 <script>
+/* Owner switch and live-host gate (CLAUDE.md "Owner switch (GA4)"): runs before any Google tag. */
+(function(){var ga=false;try{var k='owner-gradi-7429',m=new URLSearchParams(location.search).get(k);if(m!==null){if(m==='off')localStorage.removeItem(k);else localStorage.setItem(k,'1')}ga=!localStorage.getItem(k)&&(/^(www\.)?adcalc\.artivicolab\.com$/.test(location.hostname)||!!localStorage.getItem('ga-local'))}catch(e){}window.adcalcGA=ga})();
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
 gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);

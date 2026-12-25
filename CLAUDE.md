@@ -3,6 +3,8 @@
 Read this before editing. It tells AI assistants what AdCalc is, how it is
 wired, and the rules to keep when changing it.
 
+**Before touching analytics, GA4 or any page head, read "Owner switch (GA4)" below.**
+
 ---
 
 ## What AdCalc is
@@ -149,6 +151,43 @@ restores real inputs rather than wherever the sliders were dragged. Bump
 `VERSION` in `storage.js` and add a migration in `onupgradeneeded` if you
 change a store's shape. (Adding a key to the single `settings` record needs no
 migration.)
+
+## Owner switch (GA4)
+
+Google Analytics (GA4 `G-ETCBJWFTDX`, gtag.js) can be switched off for the
+owner's own devices, so his visits are never counted.
+
+- **Links:** open any page with `https://adcalc.artivicolab.com/?owner-gradi-7429`
+  to flag this browser (localStorage `owner-gradi-7429` = `1`); open any page
+  with `https://adcalc.artivicolab.com/?owner-gradi-7429=off` to remove the flag.
+  While flagged, gtag.js is never added: no request to googletagmanager.com or
+  google-analytics.com, nothing counted. Nothing is shown to anyone (no banner,
+  no message); the consent banner behaves as before.
+- **Where the check lives:** the first lines of the inline `<script>` in the
+  `<head>` of every page (`index.html`, `app.html`, `privacy.html`, `404.html`),
+  an IIFE that sets `window.adcalcGA` (true = the tag may load). The same
+  inline script then adds gtag.js only `if (window.adcalcGA)` (index, privacy,
+  404), and `loadGtag()` in `js/consent.js` returns unless `window.adcalcGA === true`
+  (app.html, and every page after Accept). The `dataLayer`/`gtag` stub is
+  always defined, so calls never throw. Consent Mode defaults, the banner and
+  the DNT/GPC rules are unchanged; the switch only gates whether the tag loads.
+- **Live host only:** GA loads only on `adcalc.artivicolab.com` (or `www.`).
+  On localhost, preview hosts or copies it never loads.
+- **Test opt-in:** a browser test that needs GA hits off the live host sets
+  localStorage `ga-local` = `1` (the owner flag still wins).
+- **Rule for future work:** any new page, template or GA/tag change must keep
+  this inline check first in the head, before anything loads the Google tag,
+  and must load gtag.js only through it (`window.adcalcGA`). Never add a static
+  `<script src="https://www.googletagmanager.com/...">`, a GTM container or a
+  second GA loader that skips the check. A new page copies the head block of
+  `index.html` verbatim.
+- **Verify:** `grep -rn "googletagmanager" --include=*.html --include=*.js .`
+  must show the tag only inside the gated loaders. Then in headless Chrome,
+  counting requests to googletagmanager.com and google-analytics.com, with the
+  live host emulated (`page.route` serving the local files for
+  `https://adcalc.artivicolab.com/*`): a normal visit loads the tag; after
+  `?owner-gradi-7429` two other pages make 0 requests; after
+  `?owner-gradi-7429=off` it loads again; on localhost it never loads.
 
 ## Rules when editing
 

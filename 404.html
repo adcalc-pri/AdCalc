@@ -4,13 +4,15 @@
 <meta charset="UTF-8">
 <!-- Consent Mode v2 — analytics denied until explicit opt-in (privacy-first) -->
 <script>
+/* Owner switch and live-host gate (CLAUDE.md "Owner switch (GA4)"): runs before any Google tag. */
+(function(){var ga=false;try{var k='owner-gradi-7429',m=new URLSearchParams(location.search).get(k);if(m!==null){if(m==='off')localStorage.removeItem(k);else localStorage.setItem(k,'1')}ga=!localStorage.getItem(k)&&(/^(www\.)?adcalc\.artivicolab\.com$/.test(location.hostname)||!!localStorage.getItem('ga-local'))}catch(e){}window.adcalcGA=ga})();
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
 try{if(localStorage.getItem('adcalc_consent')==='granted'&&!(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true))gtag('consent','update',{analytics_storage:'granted'});}catch(e){}
 gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);
 gtag('js',new Date());gtag('config','G-ETCBJWFTDX',{anonymize_ip:true});
+(function(){if(!window.adcalcGA)return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-ETCBJWFTDX';document.head.appendChild(s)})();
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ETCBJWFTDX"></script>
 <script defer src="js/consent.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 — Page not found · AdCalc</title>

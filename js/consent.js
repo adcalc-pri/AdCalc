@@ -30,7 +30,8 @@
 
   var gtagLoaded = false;
   function loadGtag() {
-    if (gtagLoaded) return;
+    // Owner switch and live-host gate, set by the inline head script (CLAUDE.md "Owner switch (GA4)").
+    if (gtagLoaded || window.adcalcGA !== true) return;
     gtagLoaded = true;
     var s = document.createElement('script');
     s.async = true;
